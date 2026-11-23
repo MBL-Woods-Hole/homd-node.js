@@ -915,7 +915,8 @@ router.get("/tax_description", async function TaxDescription(req, res) {
     let lineage;
 
     let text_file = get_rank_text("species", "", otid);
-    console.log(C.taxon_lookup["209"]);
+    //console.log('175 taxonlookup',C.taxon_lookup["175"]);
+    //console.log('4 sitelookup',C.site_lookup["4"]);
     if (C.dropped_taxids.indexOf(otid) !== -1) {
         lookup_data = C.taxon_lookup[otid];
         let hmt = helpers.make_otid_display_name(otid);
@@ -968,6 +969,7 @@ router.get("/tax_description", async function TaxDescription(req, res) {
         //DROPPED-DROPPED-DROPPED-DROPPED-DROPPED-DROPPED
         //DROPPED-DROPPED-DROPPED-DROPPED-DROPPED-DROPPED
         //args = {filter:filter, send_list: send_list, count_txt: count_txt, pd:page_data, filter_on: get_filter_on(filter,'genome')}
+
         let args = { otid: otid };
         args.image_array = [];
         args.data1 = lookup_data;
@@ -981,6 +983,7 @@ router.get("/tax_description", async function TaxDescription(req, res) {
         args.refseq_info = {};
         args.links = links;
         args.sites = sites;
+        args.sites2 = {};
         args.otid_has_abundance = false;
         args.gstrains = {};
         //args.lineage = lineage_string

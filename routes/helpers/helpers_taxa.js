@@ -606,6 +606,7 @@ export const apply_ttable_filter = (req, filter) => {
         }
 
         /////
+        console.log("item", item);
         if (item.active_status.toLowerCase() === "dropped") {
             check = "dropped";
         } else if (item.active_status.toLowerCase() === "reference") {
