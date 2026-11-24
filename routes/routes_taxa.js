@@ -383,7 +383,7 @@ router.post("/tax_hierarchy", function tax_hierarchy_POST(req, res) {
             html +=
                 " <span id='" +
                 id +
-                "_span' class='fa_widget'><i class='fa-solid fa-angle-right'></i></span>";
+                "_span' class='fa_widget'><i class='fa fa-chevron-right'></i></span>";
             html += "<div  id='" + id + "_div'></div>";
             html += "</li>";
             html += "</ul>";
@@ -569,7 +569,7 @@ function get_hierarchy_html(node, requested_rank) {
             html +=
                 " <span id='" +
                 id +
-                "_span' class='fa_widget'><i class='fa-solid fa-angle-right'></i></span>";
+                "_span' class='fa_widget'><i class='fa fa-chevron-right'></i></span>";
             html += "<div id='" + id + "_div'></div>";
         } else {
             //logger.info('Not requested_rank::',node.rank)
@@ -616,7 +616,7 @@ function get_hierarchy_html(node, requested_rank) {
             html +=
                 " <span id='" +
                 id +
-                "_span' class='fa_widget'><i class='fa-solid fa-angle-down'></i></span>";
+                "_span' class='fa_widget'><i class='fa fa-chevron-down'></i></span>";
 
             html += "<div id='" + id + "_div'>";
             for (let n in node.children_ids) {
@@ -2422,7 +2422,7 @@ router.get("/dropped", async function dropped(req, res) {
     res.render("pages/taxa/dropped", {
         title: C.page_title + " :: Dropped Taxa",
         pgname: "", // for AbountThisPage
-        pgtitle: "Dropped Taxa Table",
+        pgtitle: "Dropped / Merged Taxa Table",
         config: JSON.stringify(ENV),
         ver_info: JSON.stringify(C.version_information),
 

@@ -102,12 +102,14 @@
               
                 <% if(rank === "species" && abunddata[n]["otid"]){ %>
                    <% link = "/taxa/tax_description?otid=" + abunddata[n]["otid"] %>
+                   <% link2 = "/taxa/ecology?rank=" + rank + "&name=" + abunddata[n]["name"] %>
                    <% taxname = "<i>"+abunddata[n]["name"] +"</i>" %>
                 <% }else{ %>
                     <% link = "/taxa/life?rank=" + rank + "&name=" + abunddata[n]["name"] %>
+                    <% link2 = "/taxa/ecology?rank=" + rank + "&name=" + abunddata[n]["name"] %>
                     <% taxname = abunddata[n]["name"] %>
                 <% } %>
-                <tr><td><a href='<%= link %>'><%- taxname %></a></td><td class='right-justify'><%= abunddata[n]['value'] %></td></tr>
+                <tr><td><a href='<%= link2 %>'><%- taxname %></a></td><td class='right-justify'><%= abunddata[n]['value'] %></td></tr>
                 <% sum += parseFloat(abunddata[n]["value"]) %>
               <% } %>
               <tr><td align='right'>Sum:</td><td class='right-justify'><%= sum.toFixed(3) %></td></tr>

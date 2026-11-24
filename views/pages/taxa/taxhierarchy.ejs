@@ -52,13 +52,16 @@
   height:420px;
   width:230px;
 }
+.fa_widget{
+
+}
 </style>
 
 <% bac_counts = JSON.parse(bcounts) %>
 <% arc_counts = JSON.parse(acounts) %>
 
  <%- include('../../partials/header_html'); %>   
-
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
 <body>
     <div id='wrapper'>
@@ -69,7 +72,7 @@
        <p class='h3 title'>Dynamic Taxonomic Hierarchy</p>
   <center>
     <div id='rank-choice-radios'>
-        <h5>Open Tree to a Specific Rank:</h5>&nbsp;&nbsp;
+        <h5>Open Tree to a Specific Level:</h5>&nbsp;&nbsp;
         <span nowrap>
         <input type="radio"  name = 'tax_radio' value="phylum"  onclick="open_full_rank(this.value,'')"> Phylum&nbsp;&nbsp;
         <input type="radio"  name = 'tax_radio' value="klass"  onclick="open_full_rank(this.value,'')"> Class&nbsp;&nbsp;
@@ -119,7 +122,7 @@
                 <span title='Genome Count' class='pill pill-orange'><%= arc_counts.genome_counts %></span>
                 <span title='RefSeq Count' class='pill pill-khaki'><%= arc_counts.refseq_counts %></span>
               </a>
-              <span id='Archaea_domain_span' class='fa_widget'><i class="fa-solid fa-angle-right"></i></span>
+              <span id='Archaea_domain_span' class='fa_widget'><i class="fa fa-chevron-right"></i></span>
               <div id='Archaea_domain_div'></div>
             </li>
             <li class='tax-item'>
@@ -135,7 +138,7 @@
                 <span title='Genome Count' class='pill pill-orange'><%= bac_counts.genome_counts %></span>
                 <span title='RefSeq Count' class='pill pill-khaki'><%= bac_counts.refseq_counts %></span>
               </a>
-                <span id='Bacteria_domain_span' class='fa_widget'><i class="fa-solid fa-angle-right"></i></span>
+                <span id='Bacteria_domain_span' class='fa_widget'><i class="fa fa-chevron-right"></i></span>
               <div id='Bacteria_domain_div'></div>
             </li>
             </ul>
@@ -182,9 +185,9 @@
     if(target_div.innerHTML !== ''){
        // close
        target_div.innerHTML = ''
-       target_span.innerHTML = '<i class="fa-solid fa-angle-right"></i>'
+       target_span.innerHTML = '<i class="fa fa-chevron-right"></i>'
     }else{
-        target_span.innerHTML = '<i class="fa-solid fa-angle-down"></i>'
+        target_span.innerHTML = '<i class="fa fa-chevron-down"></i>'
         var xmlhttp = new XMLHttpRequest();
         xmlhttp.open("POST", "/taxa/tax_hierarchy", true);
         xmlhttp.setRequestHeader("Content-type","application/json");
@@ -204,8 +207,8 @@
     //console.log('in open_rank',rank)
     var target_bdiv = document.getElementById('Bacteria_domain_div')
     var target_adiv = document.getElementById('Archaea_domain_div')
-    document.getElementById('Bacteria_domain_span').innerHTML = '<i class="fa-solid fa-angle-down"></i>'
-    document.getElementById('Archaea_domain_span').innerHTML = '<i class="fa-solid fa-angle-down"></i>'
+    document.getElementById('Bacteria_domain_span').innerHTML = '<i class="fa fa-chevron-down"></i>'
+    document.getElementById('Archaea_domain_span').innerHTML = '<i class="fa fa-chevron-down"></i>'
     args = {}
     args.rank = rank
     
@@ -230,7 +233,7 @@
                   }
             }
             if (targetDiv) {
-              console.log('Found the div:', targetDiv);
+              //console.log('Found the div:', targetDiv);
               targetDiv.scrollIntoView({
                 behavior: 'smooth', // Optional: for smooth scrolling
                 block: 'start'    // Optional: align the top of the element with the top of the div
