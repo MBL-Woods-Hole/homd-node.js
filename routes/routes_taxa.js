@@ -2445,28 +2445,36 @@ router.get("/tree_d3", function tree_d3(req, res) {
                 let refseq_tree_lookup = {};
                 for (let otid in C.refseq_lookup) {
                     let hmt = helpers.make_otid_display_name(otid);
-                    //logger.info(otid, C.refseq_lookup[otid], C.taxon_lineage_lookup[otid])
+                    console.log(
+                        otid,
+                        C.refseq_lookup[otid],
+                        C.taxon_lineage_lookup[otid],
+                    );
                     for (let n in C.refseq_lookup[otid]) {
-                        refseq_tree_lookup[C.refseq_lookup[otid][n].refseqid] =
+                        console.log(
+                            "C.refseq_lookup[otid][n]",
+                            C.refseq_lookup[otid][n],
+                        );
+                        refseq_tree_lookup[C.refseq_lookup[otid][n].refseq_id] =
                             {};
                         refseq_tree_lookup[
-                            C.refseq_lookup[otid][n].refseqid
+                            C.refseq_lookup[otid][n].refseq_id
                         ].hmt = hmt;
                         if (Object.hasOwn(C.taxon_lineage_lookup, otid)) {
                             unique_phyla_obj[
                                 C.taxon_lineage_lookup[otid].phylum
                             ] = 1;
                             refseq_tree_lookup[
-                                C.refseq_lookup[otid][n].refseqid
+                                C.refseq_lookup[otid][n].refseq_id
                             ].phylum = C.taxon_lineage_lookup[otid].phylum;
                             refseq_tree_lookup[
-                                C.refseq_lookup[otid][n].refseqid
+                                C.refseq_lookup[otid][n].refseq_id
                             ].species = C.taxon_lineage_lookup[
                                 otid
                             ].species.replace(/"/g, "");
                             if (C.taxon_lineage_lookup[otid].subspecies) {
                                 refseq_tree_lookup[
-                                    C.refseq_lookup[otid][n].refseqid
+                                    C.refseq_lookup[otid][n].refseq_id
                                 ].species =
                                     C.taxon_lineage_lookup[
                                         otid
@@ -2476,24 +2484,24 @@ router.get("/tree_d3", function tree_d3(req, res) {
                             }
                         } else {
                             refseq_tree_lookup[
-                                C.refseq_lookup[otid][n].refseqid
+                                C.refseq_lookup[otid][n].refseq_id
                             ].phylum = "Dropped";
                             refseq_tree_lookup[
-                                C.refseq_lookup[otid][n].refseqid
+                                C.refseq_lookup[otid][n].refseq_id
                             ].species =
                                 C.taxon_lookup[otid].genus +
                                 " " +
                                 C.taxon_lookup[otid].species.replace(/"/g, "");
                         }
 
-                        //refseq_tree_lookup[C.refseq_lookup[otid][n].refseqid].species = C.taxon_lineage_lookup[otid].species +' '+C.taxon_lineage_lookup[otid].subspecies
+                        //refseq_tree_lookup[C.refseq_lookup[otid][n].refseq_id].species = C.taxon_lineage_lookup[otid].species +' '+C.taxon_lineage_lookup[otid].subspecies
                     }
                 }
                 let unique_phyla = Object.keys(unique_phyla_obj);
                 let unique_phyla_sorted = unique_phyla.sort();
                 unique_phyla_sorted.push("Dropped");
                 //unique_phyla_obj['Dropped'] = 1
-                //logger.info(refseq_tree_lookup)
+                console.log("refseq_tree_lookup", refseq_tree_lookup);
 
                 res.render("pages/taxa/tree_d3", {
                     title: C.page_title + " :: tree",
