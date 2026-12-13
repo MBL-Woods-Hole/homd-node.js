@@ -60,29 +60,22 @@ def make_anno_object():
 # "tRNA": "",
 # "tmRNA": ""
 def get_genomes(args):
-    q = "SELECT genome_id as gid from `homd`.`genomesV11.0`"
-    #q = "SELECT genome_id as gid, otid from `"+table+'` limit 10'
-    
+    q = "SELECT genome_id as gid from `homd`.`genomesV11`"
+       
     rows = myconn.execute_fetch_select_dict(q)
     for row in rows:
         #print(row)
         genome_collector[row['gid']] = 1
 
-# def get_seqids(args):
-#     lst = []
-#     q1 = "SELECT genome_id from `homd`.`genomesV11.0`"
-#     rows = myconn.execute_fetch_select(q1)
-#     for row in rows:
-#         lst.append(row[0])
-#     return lst
+
 def run(args):
     #global master_lookup
     master_lookup = {}
     
     
     # prokka first
-    q_prokka_base = "SELECT organism, gene,CDS,rRNA,tRNA,tmRNA,mRNA FROM `homd`.`genomes_prokkaV11.0` WHERE genome_id='%s'"
-    q_ncbi_base   = "SELECT organism, gene,CDS,rRNA,tRNA,tmRNA,mRNA FROM `homd`.`genomes_ncbiV11.0`   WHERE genome_id='%s'"
+    q_prokka_base = "SELECT organism, gene,CDS,rRNA,tRNA,tmRNA,mRNA FROM `homd`.`genomes_prokkaV11` WHERE genome_id='%s'"
+    q_ncbi_base   = "SELECT organism, gene,CDS,rRNA,tRNA,tmRNA,mRNA FROM `homd`.`genomes_ncbiV11`   WHERE genome_id='%s'"
     q_bakta_base   = "SELECT '',gene,CDS,rRNA,tRNA,tmRNA,mRNA FROM `homd`.`genomes_bakta`   WHERE genome_id='%s'"
     
     #fields = ['organism','gene','CDS','rRNA','tRNA','tmRNA','mRNA']
@@ -199,11 +192,10 @@ if __name__ == "__main__":
     if not os.path.exists(args.outdir):
         print("\nThe out put directory doesn't exist:: using the current dir instead\n")
         args.outdir = './'
+    
     if args.dbhost == 'homd_v42':  
         args.DATABASE  = 'homd'
         dbhost = '192.168.1.69'
-    
-    
     
     elif args.dbhost == 'homd_v43':
         args.DATABASE = 'homd'
@@ -212,7 +204,11 @@ if __name__ == "__main__":
     elif args.dbhost == 'homd_v431':
         args.DATABASE = 'homd'
         dbhost= '192.168.1.73'
-    
+        
+    elif args.dbhost == 'homd_dev':
+        args.DATABASE = 'homd'
+        dbhost= '192.168.1.75'
+        
     elif args.dbhost == 'localhost':
         args.DATABASE = 'homd'
         dbhost = 'localhost'

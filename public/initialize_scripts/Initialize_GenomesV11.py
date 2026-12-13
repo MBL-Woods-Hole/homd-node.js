@@ -18,18 +18,11 @@ from connect import MyConnection
 
 # TABLES
 taxon_tbl  = 'otid_prime'   # UNIQUE  - This is the defining table
-genome_tbl = 'genomesV11.0'
-gncbi_tbl = 'genomes_ncbiV11.0'
-gprokka_tbl = 'genomes_prokkaV11.0'
+genome_tbl = 'genomesV11'
+gncbi_tbl = 'genomes_ncbiV11'
+gprokka_tbl = 'genomes_prokkaV11'
 
-#SELECT genome_id as gid, otid, strain, category, organism, contigs, combined_size, GC
-#   FROM `genomesV11.0`
-# genomes_query = """
-#    SELECT genome_id as gid, MAG as mag,otid, strain, `genomes_ncbiV11.0`.assembly_level as level,  `genomesV11.0`.organism, `genomesV11.0`.contigs, `genomesV11.0`.combined_size, `genomesV11.0`.GC
-#    FROM `genomesV11.0`
-#    JOIN `genomes_ncbiV11.0` using(genome_id)
-# """
-#genomes_query = "SELECT genome_id as gid, MAG as mag,has_phage as phage,otid, strain, `"+gncbi_tbl+"`.assembly_level as level,"
+
 genomes_query = "SELECT genome_id as gid, MAG as mag,otid, strain, `"+gncbi_tbl+"`.assembly_level as level,"
 genomes_query += " `"+genome_tbl+"`.organism, `"+genome_tbl+"`.contigs, `"+genome_tbl+"`.combined_size, `"+genome_tbl+"`.GC"
 genomes_query += " FROM `"+genome_tbl+"`"
@@ -156,10 +149,10 @@ if __name__ == "__main__":
     if not os.path.exists(args.outdir):
         print("\nThe out put directory doesn't exist:: using the current dir instead\n")
         args.outdir = './'
+    
     if args.dbhost == 'homd_v42':  
         args.DATABASE  = 'homd'
         dbhost = '192.168.1.69'
-    
     
     elif args.dbhost == 'homd_v43':
         args.DATABASE = 'homd'
@@ -168,7 +161,11 @@ if __name__ == "__main__":
     elif args.dbhost == 'homd_v431':
         args.DATABASE = 'homd'
         dbhost= '192.168.1.73'
-    
+        
+    elif args.dbhost == 'homd_dev':
+        args.DATABASE = 'homd'
+        dbhost= '192.168.1.75'
+        
     elif args.dbhost == 'localhost':
         args.DATABASE = 'homd'
         dbhost = 'localhost'
