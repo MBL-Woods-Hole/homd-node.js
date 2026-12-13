@@ -101,7 +101,7 @@ legend
     .attr("dy", ".35em")
     .attr("text-anchor", "start")
     .text(function (d) {
-        //console.log('d',d)  // domain
+        //console.log('dl',d)  // domain
         return d;
     });
 
@@ -125,10 +125,10 @@ var root = d3
 
 cluster(root);
 
-var input = d3.select("#show-length input").on("change", changed);
-var timeout = setTimeout(function () {
-    input.property("checked", true).each(changed);
-}, 2000);
+//var input = d3.select("#show-length input").on("change", changed);
+//var timeout = setTimeout(function () {
+//    input.property("checked", true).each(changed);
+//}, 2000);
 
 setRadius(root, (root.data.length = 0), innerRadius / maxLength(root));
 setColor(root);
@@ -190,27 +190,30 @@ chart
         return d.x < 180 ? "start" : "end";
     })
     .text(function (d) {
-        console.log("d", d.data.name, metadata[d.data.name]);
-        //phylum  = metadata[d.data.name].phylum
+        //console.log("d", d.data.name,metadata[d.data.name])//, metadata);
+        phylum = "NONE";
+        if (metadata.hasOwnProperty(d.data.name))
+            phylum = metadata[d.data.name].phylum;
         //species = metadata[d.data.name].species
         //,'phylum',phylum)
         //return d.data.name.replace(/_/g, " ");
-        return d.data.name; //+'|'+phylum+'|'+species
+        //return d.data.name+'   |   '+phylum; //+'|'+species
+        return "------------------------------------------------------------------------";
     })
     .on("mouseover", mouseovered(true))
     .on("mouseout", mouseovered(false));
 
-function changed() {
-    clearTimeout(timeout);
-    var t = d3.transition().duration(750);
-    linkExtension
-        .transition(t)
-        .attr(
-            "d",
-            this.checked ? linkExtensionVariable : linkExtensionConstant,
-        );
-    link.transition(t).attr("d", this.checked ? linkVariable : linkConstant);
-}
+// function changed() {
+//     clearTimeout(timeout);
+//     var t = d3.transition().duration(750);
+//     linkExtension
+//         .transition(t)
+//         .attr(
+//             "d",
+//             this.checked ? linkExtensionVariable : linkExtensionConstant,
+//         );
+//     link.transition(t).attr("d", this.checked ? linkVariable : linkConstant);
+// }
 
 function mouseovered(active) {
     return function (d) {
@@ -224,21 +227,26 @@ function mouseovered(active) {
             //console.log('pname',d3.select(event.currentTarget)._groups[0])
             var color = d3.select(event.currentTarget)._groups[0][0]["__data__"]
                 .color;
-            var taxid = d3.select(event.currentTarget)._groups[0][0]["__data__"]
+            info_line.style = "width:auto;border:1px solid black;";
+            //console.log('c',color)
+            var gid = d3.select(event.currentTarget)._groups[0][0]["__data__"]
                 .data.name;
-
-            phylum = metadata[taxid].phylum;
-            species = metadata[taxid].species;
+            //console.log('d',metadata)
+            phylum = metadata[gid].phylum;
+            //color = color.domain().indexOf(phylum) >= 0 ? color(phylum) : d.parent ? d.parent.color : null;
+            species = metadata[gid].species;
             info_line.innerHTML =
-                "RefSeqID: " +
-                taxid +
+                "<span id='color-block' style='background:" +
+                color +
+                "'></span> Genome-ID: " +
+                gid +
                 " | Phylum: " +
                 phylum +
                 " | Species: " +
                 species;
             //console.log('pname',color)
             //console.log('pname',d3.select(event.currentTarget)._groups[0][0]['__data__']) //,metadata[name].phylum)
-            //  var name = d.data.name;
+            //var name = d.data.name;
 
             //console.log('mname',name,metadata)
             //color = color.domain().indexOf(phylum) >= 0 ? color(phylum) : d.parent ? d.parent.color : null;
@@ -351,6 +359,7 @@ var mouseStartPosition = { x: 0, y: 0 };
 var mousePosition = { x: 0, y: 0 };
 var viewboxStartPosition = { x: 0, y: 0 };
 var viewboxPosition = { x: 0, y: 0 };
+//var viewboxSize = { x: 1000, y: 1000 };
 var viewboxSize = { x: 1480, y: 1480 };
 var viewboxScale = 1.0;
 
@@ -359,29 +368,35 @@ var mouseDown = false;
 shape.addEventListener("mousemove", mousemove);
 shape.addEventListener("mousedown", mousedown);
 shape.addEventListener("wheel", wheel);
-shape.addEventListener("dblclick", dblclick);
+//shape.addEventListener("dblclick", dblclick);
+
 function dblclick(e) {
-    console.log("dblclick");
-    // var scale = (e.deltaY < 0) ? 0.8 : 1.2;
-    //   console.log('deltay',mousePosition,e,e.deltaY,scale)
-    //   if ((viewboxScale * scale < 8.) && (viewboxScale * scale > 1./256.))
-    //   {
-    //     // var mpos = {x: mousePosition.x * viewboxScale, y: mousePosition.y * viewboxScale};
-    // //     var vpos = {x: viewboxPosition.x, y: viewboxPosition.y};
-    // //     var cpos = {x: mpos.x + vpos.x, y: mpos.y + vpos.y}
-    // //     viewboxPosition.x = (viewboxPosition.x + cpos.x) * scale + cpos.x;
-    // //     viewboxPosition.y = (viewboxPosition.y + cpos.y) * scale + cpos.y;
-    // //     viewboxScale *= scale;
-    //     var mpos = {x: mousePosition.x * viewboxScale, y: mousePosition.y * viewboxScale};
-    //     var vpos = {x: viewboxPosition.x, y: viewboxPosition.y};
-    //     var cpos = {x: mpos.x + vpos.x, y: mpos.y + vpos.y}
-    //
-    //     viewboxPosition.x = (viewboxPosition.x + cpos.x) * scale + cpos.x;
-    //     viewboxPosition.y = (viewboxPosition.y + cpos.y) * scale + cpos.y;
-    //     viewboxScale *= scale;
-    //
-    //     setviewbox();
-    //   }
+    //console.log("dblclick");
+    var scale = e.clientY < 0 ? 0.8 : 1.2;
+
+    if (viewboxScale * scale < 8 && viewboxScale * scale > 1 / 256) {
+        var mpos = {
+            x: mousePosition.x * viewboxScale,
+            y: mousePosition.y * viewboxScale,
+        };
+        var vpos = { x: viewboxPosition.x, y: viewboxPosition.y };
+        var cpos = { x: mpos.x + vpos.x, y: mpos.y + vpos.y };
+        viewboxPosition.x = (viewboxPosition.x + cpos.x) * scale + cpos.x;
+        viewboxPosition.y = (viewboxPosition.y + cpos.y) * scale + cpos.y;
+        viewboxScale *= scale;
+        var mpos = {
+            x: mousePosition.x * viewboxScale,
+            y: mousePosition.y * viewboxScale,
+        };
+        var vpos = { x: viewboxPosition.x, y: viewboxPosition.y };
+        var cpos = { x: mpos.x + vpos.x, y: mpos.y + vpos.y };
+
+        viewboxPosition.x = (viewboxPosition.x + cpos.x) * scale + cpos.x;
+        viewboxPosition.y = (viewboxPosition.y + cpos.y) * scale + cpos.y;
+        viewboxScale *= scale;
+
+        setviewbox();
+    }
 }
 function mousedown(e) {
     mouseStartPosition.x = e.pageX;
@@ -424,11 +439,14 @@ function mousemove(e) {
         setviewbox();
     }
 
-    //var mpos = {x: mousePosition.x * viewboxScale, y: mousePosition.y * viewboxScale};
-    // var vpos = {x: viewboxPosition.x, y: viewboxPosition.y};
-    //var cpos = {x: mpos.x + vpos.x, y: mpos.y + vpos.y}
+    var mpos = {
+        x: mousePosition.x * viewboxScale,
+        y: mousePosition.y * viewboxScale,
+    };
+    var vpos = { x: viewboxPosition.x, y: viewboxPosition.y };
+    var cpos = { x: mpos.x + vpos.x, y: mpos.y + vpos.y };
 
-    //shape = document.getElementsByTagName("h1")[0];
+    //shape = document.getElementsByTagName("h3")[0];
     //shape.innerHTML = mpos.x + " " + mpos.y + " " + cpos.x + " " + cpos.y;
 }
 

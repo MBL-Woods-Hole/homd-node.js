@@ -14,7 +14,7 @@ export const run_query = async (sql, req, res) => {
         const [rows] = await promisePool.query(sql);
         return rows;
     } catch (e) {
-        logger.error(`Database Query Error: ${e}`);
+        console.error(`Database Query Error: ${e}`);
         res.send(500); //.send("Error fetching MySQL data");
     } finally {
         // promisePool.query: no need for release stmt

@@ -13,7 +13,7 @@ from connect import MyConnection,mysql
 
 table=''
 today = str(date.today())
-genomes_table = 'genomesV11.0'
+genomes_table = 'genomesV11'
 all_genome_collector = {}
 ncbi_genome_collector = {}
 bakta_genome_collector = {}
@@ -107,12 +107,20 @@ if __name__ == "__main__":
     if not os.path.exists(args.outdir):
         print("\nThe out put directory doesn't exist:: using the current dir instead\n")
         args.outdir = './'
+    
     if args.dbhost == 'homd_v3':
         dbhost = '192.168.1.42'
+    
     elif args.dbhost == 'homd_v41':
         dbhost = '192.168.1.58'
+    
     elif args.dbhost == 'homd_v431':
         dbhost= '192.168.1.73'
+    
+    elif args.dbhost == 'homd_dev':
+        args.DATABASE = 'homd'
+        dbhost= '192.168.1.75'
+        
     elif args.dbhost == 'localhost':  #default
         #args.DATABASE = 'homd'
         dbhost = 'localhost'

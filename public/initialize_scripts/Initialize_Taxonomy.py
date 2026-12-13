@@ -17,7 +17,7 @@ from connect import MyConnection
 
 # TABLES
 taxon_tbl  = 'otid_prime'   # UNIQUE  - This is the defining table
-genome_tbl = 'genomesV11.0'
+genome_tbl = 'genomesV11'
 
 
 
@@ -725,6 +725,7 @@ if __name__ == "__main__":
     if not os.path.exists(args.outdir):
         print("\nThe out put directory doesn't exist:: using the current dir instead\n")
         args.outdir = './'
+    
     if args.dbhost == 'homd_v42':  
         args.DATABASE  = 'homd'
         dbhost = '192.168.1.69'
@@ -736,6 +737,10 @@ if __name__ == "__main__":
     elif args.dbhost == 'homd_v431':
         args.DATABASE = 'homd'
         dbhost= '192.168.1.73'
+    
+    elif args.dbhost == 'homd_dev':
+        args.DATABASE = 'homd'
+        dbhost= '192.168.1.75'
         
     elif args.dbhost == 'localhost':
         args.DATABASE = 'homd'

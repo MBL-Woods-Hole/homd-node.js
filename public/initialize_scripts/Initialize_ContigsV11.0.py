@@ -130,8 +130,6 @@ if __name__ == "__main__":
         args.DATABASE  = 'homd'
         dbhost = '192.168.1.69'
     
-   
-    
     elif args.dbhost == 'homd_v43':
         args.DATABASE = 'homd'
         dbhost= '192.168.1.71'
@@ -140,6 +138,10 @@ if __name__ == "__main__":
         args.DATABASE = 'homd'
         dbhost= '192.168.1.73'
     
+    elif args.dbhost == 'homd_dev':
+        args.DATABASE = 'homd'
+        dbhost= '192.168.1.75'
+        
     elif args.dbhost == 'localhost':
         args.DATABASE = 'homd'
         dbhost = 'localhost'

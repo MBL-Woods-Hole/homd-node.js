@@ -2432,92 +2432,99 @@ router.get("/dropped", async function dropped(req, res) {
 });
 router.get("/tree_d3", function tree_d3(req, res) {
     let unique_phyla_obj = {};
-    let file_name = "HOMD_16S_rRNA_RefSeq_V15.23.reroot.order.tre";
-    //let file_name = 'HOMD_16S_rRNA_RefSeq_Tree_V16.tre'
-    fs.readFile(
-        path.join("public/" + file_name),
-        "utf8",
-        function readTreeFile(err, data) {
-            if (err) {
-                console.error("xxx", err);
-            } else {
-                //let treedata = JSON.parse(data);
-                let refseq_tree_lookup = {};
-                for (let otid in C.refseq_lookup) {
-                    let hmt = helpers.make_otid_display_name(otid);
-                    console.log(
-                        otid,
-                        C.refseq_lookup[otid],
-                        C.taxon_lineage_lookup[otid],
-                    );
-                    for (let n in C.refseq_lookup[otid]) {
-                        console.log(
-                            "C.refseq_lookup[otid][n]",
-                            C.refseq_lookup[otid][n],
-                        );
-                        refseq_tree_lookup[C.refseq_lookup[otid][n].refseq_id] =
-                            {};
+    //let file_name = "HOMD_16S_rRNA_RefSeq_V15.23.reroot.order.tre";
+    // To Create tree file:
+    // 1- mafft Alignment: - ">mafft --auto sequences.fasta > aligned.fasta"
+    // 2 For Nucleotide Seqs: - ">FastTree -nt -gtr -gamma aligned.fasta > tree.tre"
+    // 2 For Protein Seqs: - "FastTree aligned.fasta > tree.tre"
+    let fname = "HOMD_Genomic_PhyloPhlAn_Tree_V11.01.tre";
+    let file_path = path.join(ENV.PATH_TO_STATIC_DOWNLOADS, fname);
+    fs.readFile(file_path, "utf8", function readTreeFile(err, data) {
+        if (err) {
+            console.error("xxx", err);
+        } else {
+            //let treedata = JSON.parse(data);
+            let refseq_tree_lookup = {};
+            for (let otid in C.refseq_lookup) {
+                let hmt = helpers.make_otid_display_name(otid);
+
+                for (let n in C.refseq_lookup[otid]) {
+                    refseq_tree_lookup[C.refseq_lookup[otid][n].refseq_id] = {};
+                    refseq_tree_lookup[C.refseq_lookup[otid][n].refseq_id].hmt =
+                        hmt;
+                    if (Object.hasOwn(C.taxon_lineage_lookup, otid)) {
+                        unique_phyla_obj[C.taxon_lineage_lookup[otid].phylum] =
+                            1;
                         refseq_tree_lookup[
                             C.refseq_lookup[otid][n].refseq_id
-                        ].hmt = hmt;
-                        if (Object.hasOwn(C.taxon_lineage_lookup, otid)) {
-                            unique_phyla_obj[
-                                C.taxon_lineage_lookup[otid].phylum
-                            ] = 1;
-                            refseq_tree_lookup[
-                                C.refseq_lookup[otid][n].refseq_id
-                            ].phylum = C.taxon_lineage_lookup[otid].phylum;
-                            refseq_tree_lookup[
-                                C.refseq_lookup[otid][n].refseq_id
-                            ].species = C.taxon_lineage_lookup[
-                                otid
-                            ].species.replace(/"/g, "");
-                            if (C.taxon_lineage_lookup[otid].subspecies) {
-                                refseq_tree_lookup[
-                                    C.refseq_lookup[otid][n].refseq_id
-                                ].species =
-                                    C.taxon_lineage_lookup[
-                                        otid
-                                    ].species.replace(/"/g, "") +
-                                    " " +
-                                    C.taxon_lineage_lookup[otid].subspecies;
-                            }
-                        } else {
-                            refseq_tree_lookup[
-                                C.refseq_lookup[otid][n].refseq_id
-                            ].phylum = "Dropped";
+                        ].phylum = C.taxon_lineage_lookup[otid].phylum;
+                        refseq_tree_lookup[
+                            C.refseq_lookup[otid][n].refseq_id
+                        ].species = C.taxon_lineage_lookup[
+                            otid
+                        ].species.replace(/"/g, "");
+                        if (C.taxon_lineage_lookup[otid].subspecies) {
                             refseq_tree_lookup[
                                 C.refseq_lookup[otid][n].refseq_id
                             ].species =
-                                C.taxon_lookup[otid].genus +
+                                C.taxon_lineage_lookup[otid].species.replace(
+                                    /"/g,
+                                    "",
+                                ) +
                                 " " +
-                                C.taxon_lookup[otid].species.replace(/"/g, "");
+                                C.taxon_lineage_lookup[otid].subspecies;
                         }
-
-                        //refseq_tree_lookup[C.refseq_lookup[otid][n].refseq_id].species = C.taxon_lineage_lookup[otid].species +' '+C.taxon_lineage_lookup[otid].subspecies
+                    } else {
+                        refseq_tree_lookup[
+                            C.refseq_lookup[otid][n].refseq_id
+                        ].phylum = "Dropped";
+                        refseq_tree_lookup[
+                            C.refseq_lookup[otid][n].refseq_id
+                        ].species =
+                            C.taxon_lookup[otid].genus +
+                            " " +
+                            C.taxon_lookup[otid].species.replace(/"/g, "");
                     }
+
+                    //refseq_tree_lookup[C.refseq_lookup[otid][n].refseq_id].species = C.taxon_lineage_lookup[otid].species +' '+C.taxon_lineage_lookup[otid].subspecies
                 }
-                let unique_phyla = Object.keys(unique_phyla_obj);
-                let unique_phyla_sorted = unique_phyla.sort();
-                unique_phyla_sorted.push("Dropped");
-                //unique_phyla_obj['Dropped'] = 1
-                console.log("refseq_tree_lookup", refseq_tree_lookup);
-
-                res.render("pages/taxa/tree_d3", {
-                    title: C.page_title + " :: tree",
-                    pgname: "", // for AbountThisPage
-                    pgtitle: "D3 Tree",
-                    config: JSON.stringify(ENV),
-                    ver_info: JSON.stringify(C.version_information),
-
-                    mdata: JSON.stringify(refseq_tree_lookup),
-                    tdata: JSON.stringify(data),
-                    uphyla: JSON.stringify(unique_phyla_sorted),
-                    fname: file_name,
-                });
             }
-        },
-    );
+            let unique_phyla = Object.keys(unique_phyla_obj);
+            let unique_phyla_sorted = unique_phyla.sort();
+
+            //unique_phyla_obj['Dropped'] = 1
+            //console.log('tl',C.taxon_lineage_lookup)
+            let new_lookup = {};
+            for (let gid in C.genome_lookup) {
+                //console.log('gid',gid)
+                new_lookup[gid] = C.genome_lookup[gid];
+                new_lookup[gid].phylum =
+                    C.taxon_lineage_lookup[C.genome_lookup[gid].otid].phylum;
+                new_lookup[gid].species =
+                    C.taxon_lineage_lookup[C.genome_lookup[gid].otid].species;
+            }
+            //  let new_lookup = Object.values(C.genome_lookup).map(el => {
+            //                     //otid = el.otid
+            //                     el.phylum = C.taxon_lineage_lookup[el.otid].phylum
+            //                     return el
+            //                 })
+            //console.log("refseq_tree_lookup", new_lookup);
+            //console.log("unique_phyla_sorted", unique_phyla_sorted);
+
+            res.render("pages/taxa/tree_d3", {
+                title: C.page_title + " :: tree",
+                pgname: "", // for AbountThisPage
+                pgtitle: "D3 Tree",
+                config: JSON.stringify(ENV),
+                ver_info: JSON.stringify(C.version_information),
+
+                mdata: JSON.stringify(new_lookup),
+                tdata: JSON.stringify(data),
+                uphyla: JSON.stringify(unique_phyla_sorted),
+                fname: fname,
+            });
+        }
+    });
 });
 
 ////////////////////////////////////////////////////////////////////////////////////

@@ -147,7 +147,7 @@ export const get_text_filtered_taxon_list = (
             );
             send_list = big_tax_list.filter((item) => {
                 if (pototid && item.otid == pototid) {
-                    logger.info("item", item);
+                    //logger.info("item", item);
                     return item;
                 }
             });
@@ -606,7 +606,7 @@ export const apply_ttable_filter = (req, filter) => {
         }
 
         /////
-        console.log("item", item);
+        //console.log("item", item);
         if (item.active_status.toLowerCase() === "dropped") {
             check = "dropped";
         } else if (item.active_status.toLowerCase() === "reference") {
