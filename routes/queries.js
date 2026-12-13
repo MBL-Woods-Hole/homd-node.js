@@ -340,7 +340,7 @@ function genome_query() {
     q += ` seqtech,submitter,coverage,ANI,checkM_completeness,checkM_contamination,checkM2_completeness,`;
     q += ` checkM2_contamination,refseq_assembly,WGS,`;
     q += ` \`${ptbl}\`.CDS as prokka_CDS,\`${ptbl}\`.gene as prokka_gene,\`${ptbl}\`.mRNA as prokka_mRNA,`;
-    q += ` \`${ptbl}\`.misc_RNA as prokka_misc_RNA,\`genomes_prokkaV11.0\`.rRNA as prokka_rRNA,`;
+    q += ` \`${ptbl}\`.misc_RNA as prokka_misc_RNA,\`${ptbl}\`.rRNA as prokka_rRNA,`;
     q += ` \`${ptbl}\`.tRNA as prokka_tRNA,\`${ptbl}\`.tmRNA as prokka_tmRNA,`;
     q += ` pangenomes.pangenome_name as pangenome`;
     q += ` FROM \`${tbl}\``;
